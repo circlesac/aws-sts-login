@@ -62,6 +62,10 @@ jobs:
       - name: Build binary
         run: |
           bun build --compile --target=${{ matrix.target }} --outfile=aws-sts-login src/index.ts
+          if [[ "${{ matrix.target }}" == bun-darwin-* ]]; then
+            codesign --remove-signature aws-sts-login
+            codesign --force --deep -s - aws-sts-login
+          fi
           tar czf ${{ matrix.name }}.tar.gz aws-sts-login
 
       - uses: actions/upload-artifact@v4
