@@ -17,6 +17,7 @@
     "otpauth": "^9.5.0"
   },
   "scripts": {
+    "build": "bun build --compile --outfile=dist/aws-sts-login src/index.ts",
     "postinstall": "node bin/install.js"
   }
 }

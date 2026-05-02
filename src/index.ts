@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, existsSync, unlinkSync } from "fs";
 import { join } from "path";
 import { tmpdir } from "os";
 import * as OTPAuth from "otpauth";
+import { checkForUpdate } from "./lib/update-check.ts";
 
 // Parse INI-style config file
 function parseIni(content: string): Record<string, Record<string, string>> {
@@ -509,4 +510,5 @@ const main = defineCommand({
   },
 });
 
+await checkForUpdate();
 runMain(main);
