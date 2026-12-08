@@ -1,4 +1,5 @@
 import { defineCommand, runMain } from "citty";
+import pkg from "../package.json";
 import { execSync } from "child_process";
 import { homedir } from "os";
 import { readFileSync, writeFileSync, existsSync, unlinkSync } from "fs";
@@ -338,6 +339,7 @@ async function setupMfa(profileName: string, username: string, region: string, c
 const main = defineCommand({
   meta: {
     name: "aws-sts-login",
+    version: (pkg as { version?: string }).version,
     description: "AWS Console auto-login CLI — captures STS temporary credentials via browser automation",
   },
   args: {
